@@ -443,7 +443,7 @@ RegisterNetEvent('pr_mileage:saveToJSON', function(data)
     local source = source
 
     -- Se restrição de admin estiver ativa, valida a permissão
-    if Config.adminOnly and not Config.isAdmin(source) then
+    if source <= 0 or not pr_lib.ace.isPlayerAceAllowed(source, 'command.' .. (Config.command or 'adjust')) then
         print("^1[AdjustAnimations] Jogador " .. source .. " tentou salvar offsets sem permissão!^7")
         return
     end
@@ -538,14 +538,13 @@ RegisterNetEvent('pr_mileage:startScan', function(targetData)
 end)
 
 -- Comando principal /adjust
-pr_lib.addCommand(Config.command, {
-    help = 'Inicia o modo de ajuste de animação',
-    restricted = Config.adminOnly and Config.acePermission or nil
-}, function(source, args, raw)
-    if Config.adminOnly and not Config.isAdmin(source) then
-        TriggerClientEvent('pr_mileage:notify', source, Config.Translations['no_permission'])
-        return
-    end
-
-    TriggerClientEvent('pr_mileage:startAdjust', source)
-end)
+if type(Config.command) == 'string' and Config.command ~= '' then
+    pr_lib.addCommand(Config.command, {
+        help = 'Inicia o modo de ajuste de animacao',
+        access = 'admin', restricted = 'group.admin', ace = 'command.' .. Config.command,
+    }, function(source)
+        if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, 'command.' .. Config.command) then
+            TriggerClientEvent('pr_mileage:startAdjust', source)
+        end
+    end)
+end

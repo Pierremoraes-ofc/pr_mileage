@@ -213,3 +213,22 @@ exports("removePart", function(plate, partName)
     if not identity then return false end
     return removePart(identity.plate, partName)
 end)
+
+-- Administrative shortcuts. The gameplay exports keep their existing vehicle checks.
+for name, help in pairs({
+    installpeca = 'Instalar uma peca no veiculo atual',
+    removepeca = 'Remover uma peca do veiculo atual',
+}) do
+    local ace = 'command.' .. name
+    local params = {{ name = 'part', type = 'string', optional = true }}
+    if name == 'installpeca' then
+        params[2] = { name = 'stage', type = 'number', optional = true }
+    end
+    pr_lib.addCommand(name, {
+        help = help, access = 'admin', restricted = 'group.admin', ace = ace, params = params,
+    }, function(source, args)
+        if source > 0 and pr_lib.ace.isPlayerAceAllowed(source, ace) then
+            TriggerClientEvent('pr_mileage:client:admin:' .. name, source, args)
+        end
+    end)
+end

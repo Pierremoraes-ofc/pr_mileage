@@ -4,7 +4,7 @@ lua54 "yes"
 
 name        "pr_mileage"
 description "Sistema de quilometragem e desgaste de peças"
-version     "2.3.4"
+version     "2.3.5"
 author      "PierreMoraes"
 
 dependencies {

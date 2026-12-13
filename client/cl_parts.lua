@@ -393,13 +393,8 @@ local function commandMessage(color, message)
     TriggerEvent("chat:addMessage", { color = color, args = {"[pr_mileage]", message} })
 end
 
-pr_lib.addCommand("installpeca", {
-    help = "Instala uma peça no veículo atual",
-    params = {
-        { name = "part", type = "string", optional = true, help = "Nome da peça" },
-        { name = "stage", type = "number", optional = true, help = "Estágio da peça" },
-    },
-}, function(params)
+RegisterNetEvent('pr_mileage:client:admin:installpeca', function(params)
+    if source ~= 65535 then return end
     if not cache.vehicle then
         commandMessage({255,80,80}, "Você não está em um veículo!")
         return
@@ -464,12 +459,8 @@ pr_lib.addCommand("reloadpecas", {
     )
 end)
 
-pr_lib.addCommand("removepeca", {
-    help = "Remove uma peça do veículo atual",
-    params = {
-        { name = "part", type = "string", optional = true, help = "Nome da peça" },
-    },
-}, function(params)
+RegisterNetEvent('pr_mileage:client:admin:removepeca', function(params)
+    if source ~= 65535 then return end
     local vehicle = cache.vehicle
     if not vehicle then
         commandMessage({255,80,80}, "Você não está em um veículo!")
